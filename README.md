@@ -42,6 +42,11 @@
 
 Сводка — [docs/what-works.md](docs/what-works.md), [docs/what-doesnt.md](docs/what-doesnt.md), [docs/troubleshooting.md](docs/troubleshooting.md).
 
+## ⚠️ Передача состояния (для другого агента)
+
+- **[HANDOFF_CURRENT_PROBLEMS.md](HANDOFF_CURRENT_PROBLEMS.md)** — текущее сломанное состояние устройства, хронология поломки, результаты анализов aboot/SAR, бэкапы и рекомендации
+- **[docs/FIRST_FLASH_ACTIONS.md](docs/FIRST_FLASH_ACTIONS.md)** — точные команды самой первой разблокировки и прошивки (рабочая последовательность до поломки)
+
 ## Файлы и ссылки
 
 - Контрольные суммы: [files/CHECKSUMS.md](files/CHECKSUMS.md)
