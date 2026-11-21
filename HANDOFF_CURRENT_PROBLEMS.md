@@ -83,8 +83,28 @@ fsc.img           1024  MD5 0F343B0931126A20F133D67C2B018A3B
 splash.img    20971520  MD5 7A7721F2102C39045BEF1DC3FDE08A0F
 ```
 
-Также сохранены «опасные» оригиналы:
-- `C:\Users\test drive\Tools\markw\2215\aboot.orig` и `abootbak.orig` — SHA256 `BDA339F5...` (сток до патча)
+### Чистые (до патча) бэкапы — теперь ТОЖЕ в репозитории
+Каталог `O:\markw\backups\original_stock\` (скопированы из `C:\Users\test drive\Tools\markw\2215\` и `...\bak\bak\`):
+
+| Файл | MD5 | Примечание |
+|---|---|---|
+| `aboot.orig` | `CAEE9B5E20D9079707909D9C08A86792` | **сток до патча** (SHA256 `BDA339F5...`) |
+| `abootbak.orig` | `CAEE9B5E20D9079707909D9C08A86792` | идентичен aboot.orig |
+| `devinfo.orig` | `51CE9F1D4755F033FFFC9E702F4EE612` | devinfo не патчился |
+| `devinfo.img` | `51CE9F1D4755F033FFFC9E702F4EE612` | копия из bak\bak |
+| `fsg.img` | `30C5B6ED7CFA9872374EDEF60419B752` | |
+| `splash.img` | `7A7721F2102C39045BEF1DC3FDE08A0F` | |
+
+⚠️ **ВНИМАНИЕ — два разных набора бэкапов EFS/модема:**
+| Раздел | `bak\bak` (старый, до патча) MD5 | `O:\...\pixelos14_migration` (перед PixelOS) MD5 |
+|---|---|---|
+| `modemst1.img` | `B4C95A1052A69727189AC0874C38020A` | `CF21DE38436DE5B8581091C95DA8E74B` |
+| `modemst2.img` | `3A31C1699C737D500DDD4422BEE4B1B1` | `A99DFDAF6661D7F8769DF6D3094B78CB` |
+| `persist.img` | `3E51916D91770D183853E442AE8820ED` | `5BAB98F55C16AEF1AB561D949AE5BEB0` |
+
+`devinfo`, `fsg`, `splash` — одинаковы в обоих наборах; `modemst1/2` и `persist` — **различаются**. Сохранены оба набора (чистый — в `original_stock\`, второй — в `pixelos14_migration\`). Не перезаписывать один другим без понимания.
+
+Также вне репозитория остался «опасный» патченный образ для сравнения:
 - `C:\Users\test drive\Tools\markw\2215\patchbl\miflshaboot\images\emmc_appsboot.mbn` — SHA256 `804E331A...` (патченный, сейчас на устройстве)
 
 ---
