@@ -1,0 +1,187 @@
+﻿=== READ-ONLY FASTBOOT STATE (untrusted bootloader) ===
+date: 2026-11-26 19:08:03
+
+--- fastboot devices ---
+45cedca17d63	 fastboot
+
+--- getvar all ---
+fastboot.exe : (bootloader) version:0.5
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:11 знак:12
++ $lines += (& $fb getvar all 2>&1)
++            ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((bootloader) version:0.5:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(bootloader) battery-soc-ok:yes
+(bootloader) battery-voltage:4285000
+(bootloader) variant:QRD eMMC
+(bootloader) secure:yes
+(bootloader) version-baseband:
+(bootloader) version-bootloader:
+(bootloader) display-panel:
+(bootloader) off-mode-charge:1
+(bootloader) charger-screen-enabled:1
+(bootloader) max-download-size:	0x20000000
+(bootloader) partition-type:cache:ext4
+(bootloader) partition-size:cache:	 0x10000000
+(bootloader) partition-type:userdata:ext4
+(bootloader) partition-size:userdata:	 0x61fb79e00
+(bootloader) partition-type:system:ext4
+(bootloader) partition-size:system:	 0xc0000000
+(bootloader) serialno:45cedca17d63
+(bootloader) kernel:lk
+(bootloader) product:markw
+all: 
+Finished. Total time: 0.201s
+
+--- getvar unlocked ---
+fastboot.exe : unlocked: 
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (unlocked: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.006s
+--- getvar lock ---
+fastboot.exe : lock: 
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (lock: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.005s
+--- getvar verified ---
+fastboot.exe : verified: 
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (verified: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.008s
+--- getvar secure ---
+fastboot.exe : secure: yes
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (secure: yes:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.007s
+--- getvar device-info ---
+fastboot.exe : device-info: 
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (device-info: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.006s
+--- getvar off-mode-charge ---
+fastboot.exe : off-mode-charge: 1
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (off-mode-charge: 1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.006s
+--- getvar max-download-size ---
+fastboot.exe : max-download-size: 	0x20000000
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (max-download-size: 	0x20000000:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.007s
+--- getvar product ---
+fastboot.exe : product: markw
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (product: markw:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.005s
+--- getvar serialno ---
+fastboot.exe : serialno: 45cedca17d63
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (serialno: 45cedca17d63:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.006s
+--- getvar variant ---
+fastboot.exe : variant: QRD eMMC
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (variant: QRD eMMC:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.005s
+--- getvar kernel ---
+fastboot.exe : kernel: lk
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (kernel: lk:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.006s
+--- getvar battery-soc-ok ---
+fastboot.exe : battery-soc-ok: yes
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (battery-soc-ok: yes:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.006s
+--- getvar battery-voltage ---
+fastboot.exe : battery-voltage: 4285000
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (battery-voltage: 4285000:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.007s
+--- getvar current-slot ---
+fastboot.exe : current-slot: 
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (current-slot: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.006s
+--- getvar slot-count ---
+fastboot.exe : slot-count: 
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:15 знак:16
++     $lines += (& $fb getvar $v 2>&1)
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (slot-count: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.006s
+
+--- oem device-info ---
+fastboot.exe : (bootloader) 	Device tampered: false
+C:\Users\test drive\Tools\markw\2215\read_only_fastboot.ps1:19 знак:12
++ $lines += (& $fb oem device-info 2>&1)
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((bootloader) 	Device tampered: false:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(bootloader) 	Device unlocked: true
+(bootloader) 	Device critical unlocked: false
+(bootloader) 	Charger screen enabled: true
+(bootloader) 	Display panel: 
+OKAY [  0.053s]
+Finished. Total time: 0.053s
+

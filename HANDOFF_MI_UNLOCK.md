@@ -26,6 +26,7 @@
 - Для официального разлока **нужна прошивка MIUI** — привязка делается только в MIUI, не в LOS.
 - Восстановление стока aboot — самый рискованный шаг (EDL нет). `aboot.orig` (1MB, BDA3...) и MIUI 9.5.3.0 `emmc_appsboot.mbn` (599KB, 6AEA...) — **разные образы** (partition dump vs файл или другая версия). Не шить вслепую.
 - Read-only определение текущего state: `getvar` — не доверять (патченный aboot); `devinfo` — bytes есть, семантика не доказана; `fastboot boot` тест — показывает только обход enforcement, не официальный state; Mi Unlock Status UI — требует MIUI.
+- 📌 **read-only наблюдение (26.11):** `fastboot oem device-info` на текущем патченном aboot даёт `Device tampered: false`, **`Device unlocked: true`**, `Device critical unlocked: false`. При этом `getvar unlocked/lock/verified` пустые. Это **сообщение патченного загрузчика**, а не доказательство официального Mi Unlock (именно «лживый» отчёт, описанный выше). Полный лог: [docs/FASTBOOT_STATE_READONLY.txt](docs/FASTBOOT_STATE_READONLY.txt).
 - Текущий снимок разделов: [docs/CURRENT_PARTITION_INVENTORY.txt](docs/CURRENT_PARTITION_INVENTORY.txt).
 
 ## 4. Поэтапный план (GO/NO-GO, без EDL)
