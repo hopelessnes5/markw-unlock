@@ -1,5 +1,7 @@
 # Redmi 4 Prime (markw): Unlock, LineageOS 18.1, Magisk, TWRP
 
+> 🚨 **CRITICAL WARNING — READ FIRST:** the bootloader unlock method described here (patching `emmc_appsboot.mbn` from `miflshaboot` via CVE-2019-2215) is **UNSTABLE AND UNSAFE**. It is NOT a minimal patch but a replacement of the bootloader with a foreign LK build (package from device `land`, ~489,000 bytes different from stock `aboot.orig`). Consequences: TWRP 3.7/OrangeFox won't boot, custom Android 13/14 hangs, hard-brick possible (no EDL). **Do not treat this as a working method.** Correct paths: official Mi Unlock or a minimal patch of the device's own stock `aboot.orig`. Details: [HANDOFF_CURRENT_PROBLEMS.md](HANDOFF_CURRENT_PROBLEMS.md), [HANDOFF_INSTALL_PLANS.md](HANDOFF_INSTALL_PLANS.md), [HANDOFF_UNLOCK_RESEARCH.md](HANDOFF_UNLOCK_RESEARCH.md).
+
 **Русская версия:** [README.md](README.md) · [GUIDE.md](GUIDE.md) · [docs/](docs/) · [wiki/](wiki/) · [prompts/AGENT_PROMPT.md](prompts/AGENT_PROMPT.md)
 
 This repository documents a **real, completed** path to install LineageOS 18.1 + Magisk + TWRP 3.7 on Xiaomi Redmi 4 Prime (`markw`) without official Mi Unlock, without disassembly/testpoint, and without patching `devinfo` (patching it without backups is risky).

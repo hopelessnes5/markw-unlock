@@ -1,5 +1,7 @@
 # Detailed Guide: Redmi 4 Prime (markw)
 
+> 🚨 **CRITICAL WARNING:** the bootloader unlock method described below (patching `emmc_appsboot.mbn` from `miflshaboot`) is **UNSTABLE AND UNSAFE** — it replaces the bootloader with a foreign LK build. Read [HANDOFF_UNLOCK_RESEARCH.md](HANDOFF_UNLOCK_RESEARCH.md) first. Correct path: official Mi Unlock or a minimal patch of the device's own stock `aboot.orig`.
+
 This guide describes the path actually completed on a device: stock MIUI 10 (Android 6, `MBEMIXM`) → temporary root (CVE-2019-2215) → patched `aboot` → TWRP → LineageOS 18.1 → Magisk 26.1. Official Mi Unlock, disassembly/testpoint, and `devinfo` patching were not used.
 
 ## 0. Warnings
