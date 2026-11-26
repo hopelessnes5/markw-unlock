@@ -1,0 +1,87 @@
+# Планы установки: crDroid 11 и стоковая MIUI (для передачи агенту)
+
+> Дополнение к `HANDOFF_CURRENT_PROBLEMS.md`. Содержит результаты трёх анализов субагентов (Iceman), выполненных 21–26.11.2026. Ничего из перечисленного **не применялось** — только планирование.
+
+---
+
+## 1. Диагностика ребута TWRP 3.7 (из раздела recovery)
+
+**Вывод: aboot НЕ при чём, трогать его нельзя.**
+- Экран TWRP появляется на ~1 с → значит aboot уже передал управление ядру/ramdisk; это **не** ошибка верификации загрузчика.
+- Образ в `recovery` записан корректно (MD5 первых 36,519,936 байт = `bdbe82be…`).
+- Причина — **краш TWRP 3.7 вearly userspace** из-за несовместимого состояния разделов: `cust` = vendor **Android 14** от PixelOS (`ro.vendor.build.version.release=14`), а `/data` в FBE (`ro.crypto.state=encrypted`, `type=file`). TWRP 3.7 агрессивно работает с крипто/vendor и падает; TWRP 3.4 справляется.
+- `system` на проверку `e2fsck -n` — **clean** (но это PixelOS SAR, не сломанный fs).
+- Разделов `product`, `system_ext`, `metadata`, `vendor` — **нет** (только `cust` как vendor).
+- pstore/last_kmsg пусты.
+
+**Безопасные шаги (не применялись):** инвентаризация разделов из TWRP 3.4, чтение recovery.log, `e2fsck -n`, затем приведение system/cust/data в согласованное состояние. aboot/abootbak — не трогать.
+
+---
+
+## 2. Установка crDroid 11 MICROG — два блокера
+
+Файл: `O:\markw\crDroidAndroid-11.0-20250412-markw-v7.52-MICROG.zip` (MD5 `A20D31B5…`).
+
+### Блокер A — updater-script
+Пишет **4 раздела**: `system`, `cust`(vendor), **`product`**, **`system_ext`**, затем `boot.img`. На markw нет `product`/`system_ext` → `block_image_update` упадёт.
+
+### Блокер B — vendor fstab (важнее!)
+В `vendor.new.dat.br` crDroid'а лежит `fstab.qcom` с first-stage-mount:
+```
+/dev/block/.../by-name/system_ext -> /system_ext   (ro, wait,first_stage_mount)
+/dev/block/.../by-name/product    -> /product      (ro, wait,first_stage_mount)
+```
+Даже если убрать строки из updater-script, загруженный vendor будет пытаться смонтировать несуществующие block device → зависание на starters загрузки.
+
+### Ранжированные варианты
+| Вариант | Суть | Оценка |
+|---|---|---|
+| **A+ (рекомендуется агентом)** | mod zip (убрать product/system_ext из updater) + **патч fstab в vendor после прошивки** + **ручная вставка содержимого product/system_ext в /system** | Средняя сложность, риск SELinux, шанс загрузки средне-низкий |
+| C | Откат к LOS 18.1 / поиск другого билда без product/system_ext | Самый безопасный |
+| B | Полный репак слиянием product/system_ext в /system | Сложно, легко ошибиться |
+| D | loop-образы через fstab | Очень рискованно |
+| A только | Просто убрать строки | Почти наверняка не загрузится |
+
+### Практический порядок (если ставить этот же zip)
+1. На ПК — модифицировать zip: убрать два блока `block_image_update` для product/system_ext (Python `zipfile`), оставить system/cust/boot.
+2. Извлечь `product.new.dat.br` и `system_ext.new.dat.br` → brotli → sdat2img → получить содержимое (нужен Linux/WSL + ext4 mount).
+3. `fastboot boot twrp-3.4` → Format Data → `twrp install` модифицированного zip → **НЕ ребутить**.
+4. В TWRP: смонтировать vendor/system, убрать из `/vendor/etc/fstab.qcom` строки с `by-name/product` и `by-name/system_ext`, влить содержимое в `/system/product` и `/system/system_ext`, проверить симлинки `/product`, `/system_ext`.
+5. `adb reboot`, ждать 5–15 мин.
+6. При неудаче — откат к LOS 18.1 из бэкапов.
+
+⚠️ Перед прошивкой **не нужно** заранее восстанавливать LOS cust — crDroid всё равно перезапишет vendor. **Нужно** Format Data (снять FBE).
+
+---
+
+## 3. Стоковая MIUI 9.5.3.0 (скачивается)
+
+Файл: `F:\markw_global_images_V9.5.3.0.MBEMIFA_20180406.0000.00_6.0_global_bd90722df5.tgz` (на момент отчёта ещё не скачан).
+
+### Что извлечь (must keep)
+`system.img`, `boot.img`, `recovery.img`, `cust.img`, `cache.img`, `images/rawprogram0.xml`, `images/patch0.xml`, `flash_all*.bat/sh` (справка, **не запускать**).
+
+### Что только как референс, НЕ шить
+`emmc_appsboot.mbn` (сток aboot), `persist.img`, `NON-HLOS.bin` (модем), прочие `.mbn/.bin`, `gpt_*.bin`, `userdata.img`.
+
+### Оценка пользы
+- Стоковый `cust.img` (Android 6) — **не** Treble vendor, **не починит** TWRP 3.7 и **не поможет** crDroid 11 (тот перезапишет cust).
+- Сток `system+boot` — годится как безопасная известная база (coherent stock restore), но не решает проблему product/system_ext.
+- ARB: MIUI 9.5.3.0 старый; **не шить** bootloader/TrustZone — только system/boot/recovery/cust/cache.
+
+### Команды (когда скачается)
+```powershell
+Get-FileHash 'F:\...bd90722df5.tgz' -Algorithm MD5   # сверить с bd90722df5...
+tar -tf 'F:\...bd90722df5.tgz'                        # список, без распаковки
+# Извлечь нужные Member'ы Python tarfile в O:\markw\stock_firmware\V9.5.3.0.MBEMIFA\
+```
+
+---
+
+## 4. Сводная рекомендация для следующего агента
+
+1. **aboot не трогать** ни при каких обстоятельствах (EDL недоступен).
+2. Рабочий вход в recovery — только `fastboot boot twrp-3.4.0-1-markw.img`; TWRP 3.7 из раздела ребутится из‑за Android 14 vendor.
+3. Текущий `system` — PixelOS 14 SAR (e2fsck clean), `cust` — Android 14 vendor, `boot` — LOS 18.1, `userdata` — чистый FBE, `recovery` — TWRP 3.7 (ребутится).
+4. Если цель — **crDroid 11**: идти по A+ (мод zip + патч fstab + вставка product/system_ext), либо найти другой билд. Откат к LOS 18.1 всегда под рукой (бэкапы целы).
+5. Если цель — **безопасная база**: дождаться сток MIUI, извлечь system/boot/cust, либо просто восстановить LOS 18.1 из `O:\markw\backups\pixelos14_migration\markw_backup_pixelos14\`.
