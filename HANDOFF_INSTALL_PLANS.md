@@ -69,11 +69,30 @@
 - Сток `system+boot` — годится как безопасная известная база (coherent stock restore), но не решает проблему product/system_ext.
 - ARB: MIUI 9.5.3.0 старый; **не шить** bootloader/TrustZone — только system/boot/recovery/cust/cache.
 
-### Команды (когда скачается)
+### Статус: СКАЧАНО И ИЗВЛЕЧЕНО (26.11.2026)
+- Файл: `O:\markw\markw_global_images_V9.5.3.0.MBEMIFA_20180406.0000.00_6.0_global_bd90722df5.tgz`
+- Размер 1 567 030 536 байт, **MD5 `BD90722DF5CA344EDC4C06B2CB4E521B`** (совпадает с `bd90722df5` в имени ✅), SHA256 `6AC799558F24F8DE05F2F1EEE6985F1151CAB6E10D8A364BBB390E91898D9546`.
+- Извлечено в `O:\markw\stock_firmware\V9.5.3.0.MBEMIFA\markw_global_images_..._global\` скриптом `O:\markw\scripts\extract_stock.py`.
+
+| Образ | Размер, байт | Тип | MD5 | Комментарий |
+|---|---:|---|---|---|
+| `system.img` | 2478629424 | **sparse** | `B983550AD42F333020944C92684AC2F2` | сток Android 6; нужен `simg2img` для raw |
+| `cust.img` | 357629416 | **sparse** | `E67A9A837B2C07F8E2252ADF2C1CCEC3` | кастом-раздел MIUI (НЕ Treble vendor) |
+| `boot.img` | 21867850 | raw (ANDROID!) | `F6A4BE74DA5366F19A9DADB0C4C879DC` | сток boot |
+| `recovery.img` | 23197006 | raw (ANDROID!) | `DC60D39ACDFD41E88C4A0DCCC7F61EB1` | сток MIUI recovery, не TWRP |
+| `cache.img` | 6398160 | sparse | `C9026AA21284A5C6575573BAD6C67531` | |
+| `persist.img` | 4829380 | sparse | `33E986A3A06D117793F8F934A3AAA4FA` | **только референс, НЕ шить** |
+| `splash.img` | 12442624 | raw (SPLASH) | — | логотип |
+| `emmc_appsboot.mbn` | 599692 | ELF | — | **сток aboot — НЕ шить** |
+| `NON-HLOS.bin` | 88080384 | raw | — | модем, референс |
+
+Также извлечены `rawprogram0.xml`, `patch0.xml`, `flash_all*.bat/sh`, `misc.txt` — справка, **не запускать**.
+
+### Команды (для справки)
 ```powershell
-Get-FileHash 'F:\...bd90722df5.tgz' -Algorithm MD5   # сверить с bd90722df5...
-tar -tf 'F:\...bd90722df5.tgz'                        # список, без распаковки
-# Извлечь нужные Member'ы Python tarfile в O:\markw\stock_firmware\V9.5.3.0.MBEMIFA\
+Get-FileHash 'O:\markw\markw_global_images_..._bd90722df5.tgz' -Algorithm MD5
+tar -tf 'O:\markw\markw_global_images_..._bd90722df5.tgz'
+python O:\markw\scripts\extract_stock.py
 ```
 
 ---
