@@ -20,7 +20,7 @@
 - Git (опционально, для ведения заметок).
 
 ### Файлы
-- Эксплойт/пакет CVE-2019-2215 для markw: [bhsu98/cve-2019-2215-markw](https://github.com/Begitdj/cve-2019-2215-markw) (включает `emmc_appsboot.mbn` для записи в `aboot`).
+- ~~Эксплойт/пакет CVE-2019-2215 с `emmc_appsboot.mbn` для записи в `aboot` — **МАРШРУТ ЗАКРЫТ, НЕ ПРИМЕНЯТЬ**~~. Подмена загрузчика чужим LK-билдом (`miflshaboot`) нестабильна и небезопасна: см. [HANDOFF_UNLOCK_RESEARCH.md](HANDOFF_UNLOCK_RESEARCH.md). Эксплойт CVE-2019-2215 пригоден только для временного `su` на стоке; разблокировку делать через официальный Mi Unlock или минимальный патч стокового `aboot.orig` (после заверения дизассемблией). Пакет: [bhsu98/cve-2019-2215-markw](https://github.com/Begitdj/cve-2019-2215-markw).
 - TWRP 3.4.0-1 (markw, совместим с установкой ROM): [redispade release](https://github.com/redispade/device_xiaomi_markw_twrp/releases/tag/twrp-3.4.0-1-markw) — SHA256 `0fd837a1…`.
 - TWRP 3.7.0_12-1 (SonicBSV, 18.11.2023): [AFH fid=16385555061192795609](https://androidfilehost.com/?fid=16385555061192795609) — MD5 `bdbe82be…`.
 - LineageOS 18.1 Revived (UNOFFICIAL markw, 2026-09-01): `lineage-rev-18.1-20260901-UNOFFICIAL-markw.zip` — MD5 `6d0b3b3f…`, SHA256 `35981941…` (854 946 797 байт). Источник сборки — уточнить у мейнтейнера/зеркала, откуда скачан ваш zip.

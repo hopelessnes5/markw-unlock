@@ -1,6 +1,8 @@
 # Промпт для агента: разблокировка и прошивка Redmi 4 Prime (markw)
 
-Используй этот промпт как инструкцию для агента, который помогает владельцу устройства пройти проверенный маршрут: CVE-2019-2215 (временный root) → патченный `aboot` → TWRP → LineageOS 18.1 → Magisk 26.1. Ориентируйся на факты из этого репозитория (`GUIDE.md`, `docs/`, `research/`), не выдумывай команды/версии.
+> 🚨 **МАРШРУТ ЧЕРЕЗ `miflshaboot` ЗАКРЫТ:** шаг «патченный aboot» из старого маршрута **нестабилен и небезопасен** (подмена загрузчика чужим LK-билдом). Не предлагай его как рабочий. Сначала читай [HANDOFF_UNLOCK_RESEARCH.md](../HANDOFF_UNLOCK_RESEARCH.md), [HANDOFF_MI_UNLOCK.md](../HANDOFF_MI_UNLOCK.md) и [HANDOFF_CURRENT_PROBLEMS.md](../HANDOFF_CURRENT_PROBLEMS.md). Дизассемблия стокового aboot дала **Verdict 2: DO NOT APPLY** — hex-патчи не применять. Единственный правильный путь к состоянию «как у обычных юзеров» — официальный Mi Unlock (или минимальный патч стокового `aboot.orig` только после доказанной дизассемблии); unlock-state лежит вне образа (devinfo/сервер), а не в байтах aboot.
+
+Используй этот промпт как инструкцию для агента по Redmi 4 Prime (`markw`). Исторический маршрут ниже описан для справки, но шаг с подменой aboot **не является безопасным**. Ориентируйся на текущие handoff-документы репозитория, не выдумывай команды/версии.
 
 ## Роль
 
@@ -20,7 +22,7 @@
 1. **Диагностика:** модель/кодовое имя, текущая прошивка, состояние загрузчика, доступность ADB/fastboot/recovery, наличие бэкапов.
 2. **Временный root:** CVE-2019-2215 (bhsu98) на стоке Android 6 — получить `su`, убедиться `adb shell su -c id`.
 3. **Бэкапы:** `aboot`, `abootbak`, `devinfo`, `persist`, `modemst1`, `modemst2`, `fsg`, `splash` → pull на ПК, проверить размеры.
-4. **Патченный aboot:** записать `emmc_appsboot.mbn` в `aboot` и `abootbak` (`dd ... bs=4096`, `sync`).
+4. ~~**Патченный aboot:** записать `emmc_appsboot.mbn` в `aboot` и `abootbak`~~ — **НЕ ВЫПОЛНЯТЬ** (см. предупреждение вверху). Вместо этого: официальный Mi Unlock либо доказанный минимальный патч стокового `aboot.orig`.
 5. **TWRP 3.4.0-1 в `recovery`:** `dd` в `/dev/block/bootdevice/by-name/recovery`, `reboot recovery`. (3.0.2-2 не годится из-за `E1001`/brotli.)
 6. **Форматирование data:** `mke2fs -t ext4 -m 0 -L data /dev/block/bootdevice/by-name/userdata`.
 7. **LineageOS 18.1:** `twrp install /sdcard/lineage-rev-...zip`.

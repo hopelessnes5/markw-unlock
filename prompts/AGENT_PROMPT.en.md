@@ -1,6 +1,8 @@
 # Agent Prompt: Unlocking and Flashing Redmi 4 Prime (markw)
 
-Use this prompt as instructions for an agent helping a device owner follow the verified route: CVE-2019-2215 (temporary root) → patched `aboot` → TWRP → LineageOS 18.1 → Magisk 26.1. Rely on facts from this repository (`GUIDE.en.md`, `docs/en/`, `research/en/`); do not invent commands or versions.
+> 🚨 **THE `miflshaboot` ROUTE IS CLOSED:** the old step "patched aboot" (flashing a foreign `emmc_appsboot.mbn`) is **UNSTABLE AND UNSAFE** and must NOT be offered as a working method. Read [HANDOFF_UNLOCK_RESEARCH.md](../HANDOFF_UNLOCK_RESEARCH.md), [HANDOFF_MI_UNLOCK.md](../HANDOFF_MI_UNLOCK.md), [HANDOFF_CURRENT_PROBLEMS.md](../HANDOFF_CURRENT_PROBLEMS.md) first. Disassembly of stock aboot returned **Verdict 2: DO NOT APPLY** for hex patches. The only correct path to an "official-unlock-equivalent" state is official Mi Unlock (or a proven minimal patch of the device's own stock `aboot.orig`). Unlock state lives OUTSIDE the aboot image (devinfo / server), not in aboot bytes.
+
+Use this prompt as instructions for an agent working on Redmi 4 Prime (`markw`). The historical route below is for reference only; the aboot-swap step is NOT safe. Rely on the current handoff documents in this repository; do not invent commands or versions.
 
 ## Role
 

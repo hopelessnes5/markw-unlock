@@ -47,7 +47,9 @@
 ## ⚠️ Передача состояния (для другого агента)
 
 - **[HANDOFF_CURRENT_PROBLEMS.md](HANDOFF_CURRENT_PROBLEMS.md)** — текущее сломанное состояние устройства, хронология поломки, результаты анализов aboot/SAR, бэкапы и рекомендации
-- **[HANDOFF_INSTALL_PLANS.md](HANDOFF_INSTALL_PLANS.md)** —诊断 ребута TWRP 3.7, два блокера crDroid 11 (product/system_ext), чек-лист извлечения стоковой MIUI
+- **[HANDOFF_INSTALL_PLANS.md](HANDOFF_INSTALL_PLANS.md)** — диагноз ребута TWRP 3.7, два блокера crDroid 11 (product/system_ext), чек-лист извлечения стоковой MIUI
+- **[HANDOFF_MI_UNLOCK.md](HANDOFF_MI_UNLOCK.md)** — официальный Mi Unlock как целостный процесс, state-хранилище (devinfo/сервер), staged-план без подмены aboot
+- **[docs/CURRENT_PARTITION_INVENTORY.txt](docs/CURRENT_PARTITION_INVENTORY.txt)** — read-only снимок текущих разделов (MD5), unit checkpoint
 - **[docs/FIRST_FLASH_ACTIONS.md](docs/FIRST_FLASH_ACTIONS.md)** — точные команды самой первой разблокировки и прошивки (рабочая последовательность до поломки)
 
 ## Файлы и ссылки
